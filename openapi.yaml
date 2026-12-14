@@ -1,0 +1,1887 @@
+openapi: 3.1.0
+info:
+  title: Dotclone API
+  version: 1.0.0
+  description: 'Public REST API for Dotclone AI voice and chat agents. Reference: https://dotclone.com/pages/api-reference/'
+  contact:
+    email: support@dotclone.com
+servers:
+- url: https://api.dotclone.com
+security:
+- bearer: []
+tags:
+- name: Agents
+- name: Calls
+- name: Campaigns
+- name: Chats
+- name: Phone numbers
+- name: Text to speech
+- name: Voices
+paths:
+  /v1/agent/voices/clone-providers:
+    get:
+      operationId: voices.clone_providers
+      summary: Clone Providers
+      tags:
+      - Voices
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/voice/clone-providers.html
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/agent/voices/preview:
+    post:
+      operationId: voices.preview
+      summary: Preview Voice
+      tags:
+      - Voices
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/voice/preview-voice.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                voice_id:
+                  type: string
+                  description: The voice ID to preview
+                provider:
+                  type: string
+                  description: TTS provider
+                  default: elevenlabs
+                  enum:
+                  - elevenlabs
+                  - openai
+                  - minimax
+                language:
+                  type: string
+                  description: Language for preview text
+                  default: en
+              required:
+              - voice_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/agents:
+    post:
+      operationId: agents.create
+      summary: Create Agent
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/create-agent.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                agent_name:
+                  type: string
+                  description: Name of the agent
+                agent_type:
+                  type: string
+                  description: Type of agent
+                  default: voice
+                  enum:
+                  - voice
+                  - chat
+                  - voice_chat
+                workflow_type:
+                  type: string
+                  description: Workflow type
+                  default: single_prompt
+                  enum:
+                  - single_prompt
+                  - conversation_flow
+                system_prompt:
+                  type: string
+                  description: System prompt for single_prompt agents
+                global_settings:
+                  description: Agent configuration object
+              required:
+              - agent_name
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: agents.list
+      summary: List Agents
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/list-agents.html
+      parameters:
+      - name: agent_type
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by agent type
+          enum:
+          - voice
+          - chat
+          - voice_chat
+      - name: workflow_type
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by workflow type
+          enum:
+          - single_prompt
+          - conversation_flow
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/agents/{agent_id}:
+    delete:
+      operationId: agents.delete
+      summary: Delete Agent
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/delete-agent.html
+      parameters:
+      - name: agent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: agents.get
+      summary: Get Agent
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/get-agent.html
+      parameters:
+      - name: agent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: agents.update
+      summary: Update Agent
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/update-agent.html
+      parameters:
+      - name: agent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                agent_name:
+                  type: string
+                  description: New name for the agent
+                system_prompt:
+                  type: string
+                  description: Updated system prompt
+                global_settings:
+                  description: Updated configuration
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/agents/{agent_id}/publish:
+    post:
+      operationId: agents.publish
+      summary: Publish Agent
+      tags:
+      - Agents
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/agents/publish-agent.html
+      parameters:
+      - name: agent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone_number_id:
+                  type: string
+                  description: ID of the phone number to publish to
+                enable_incoming_calls:
+                  type: boolean
+                enable_sms:
+                  type: boolean
+              required:
+              - phone_number_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls:
+    get:
+      operationId: calls.list
+      summary: List Calls
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/list-calls.html
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Page number
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Results per page (max 100)
+          default: 20
+      - name: call_type
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by call direction
+          enum:
+          - inbound
+          - outbound
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by call status
+          enum:
+          - completed
+          - in_progress
+          - failed
+          - no_answer
+          - busy
+      - name: date_range
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Predefined date range
+          enum:
+          - today
+          - yesterday
+          - last_7_days
+          - last_30_days
+          - this_month
+      - name: sentiment
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by sentiment
+          enum:
+          - positive
+          - neutral
+          - negative
+      - name: ordering
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Sort order
+          default: -start_time
+          enum:
+          - -start_time
+          - start_time
+          - -duration
+          - duration
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Search phone numbers or transcripts
+      - name: agent_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedList'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/campaigns:
+    post:
+      operationId: calls.campaigns.create
+      summary: Create Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/create-campaign.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name for your reference
+                workflow_id:
+                  type: string
+                  description: UUID of the published agent
+                phone_numbers:
+                  description: Array of {phone, variables} objects
+                  default: '[{"phone": "+14155551234"}]'
+                max_concurrent_calls:
+                  type: integer
+                  description: Simultaneous calls (1-50)
+                  default: 1
+                max_duration_seconds:
+                  type: integer
+                  description: Max duration per call
+                  default: 300
+                scheduled_at:
+                  type: string
+                  description: ISO 8601 datetime to auto-start
+                retry_enabled:
+                  type: boolean
+                  description: Auto-retry failed calls
+                  default: false
+                max_retries:
+                  type: integer
+                  description: Retry attempts (0-5)
+                  default: 0
+                retry_interval_minutes:
+                  type: integer
+                retry_on_statuses:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - name
+              - workflow_id
+              - phone_numbers
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: calls.campaigns.list
+      summary: List Campaigns
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/list-campaigns.html
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by campaign status
+          enum:
+          - draft
+          - scheduled
+          - running
+          - paused
+          - completed
+          - cancelled
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Page number
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          description: Results per page (max 100)
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  campaigns:
+                    type: array
+                    items:
+                      type: object
+                  total:
+                    type: integer
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/campaigns/{campaign_id}:
+    delete:
+      operationId: calls.campaigns.delete
+      summary: Delete Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/delete-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: calls.campaigns.get
+      summary: Get Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/get-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: calls.campaigns.update
+      summary: Update Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/update-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: New campaign name
+                max_concurrent_calls:
+                  type: number
+                  description: Simultaneous calls (1-50)
+                max_duration_seconds:
+                  type: number
+                  description: Max duration per call
+                scheduled_at:
+                  type: string
+                  description: ISO 8601 datetime or null
+                retry_enabled:
+                  type: boolean
+                  description: Auto-retry failed calls
+                max_retries:
+                  type: number
+                  description: Retry attempts (0-5)
+                phone_numbers:
+                  description: Replace entire recipient list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/campaigns/{campaign_id}/cancel:
+    post:
+      operationId: calls.campaigns.cancel
+      summary: Cancel Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/cancel-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: Recorded for your reference
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/campaigns/{campaign_id}/pause:
+    post:
+      operationId: calls.campaigns.pause
+      summary: Pause Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/pause-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/campaigns/{campaign_id}/start:
+    post:
+      operationId: calls.campaigns.start
+      summary: Start Campaign
+      tags:
+      - Campaigns
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/start-campaign.html
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/create:
+    post:
+      operationId: calls.create
+      summary: Create Call
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/create-call.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workflow_id:
+                  type: string
+                  description: UUID of the published agent
+                to_number:
+                  type: string
+                  description: Phone number to call (E.164 format)
+                max_duration_seconds:
+                  type: integer
+                  description: 'Maximum call duration (default: 300)'
+                  default: 300
+                scheduled_at:
+                  type: string
+                  description: ISO 8601 datetime to schedule call
+              required:
+              - workflow_id
+              - to_number
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/stats:
+    get:
+      operationId: calls.stats
+      summary: Call Stats
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/call-stats.html
+      parameters:
+      - name: date_range
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Predefined date range
+          default: last_30_days
+          enum:
+          - last_30_days
+          - today
+          - yesterday
+          - last_7_days
+          - this_month
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/{call_id}:
+    delete:
+      operationId: calls.delete
+      summary: Delete Call
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/delete-call.html
+      parameters:
+      - name: call_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: calls.get
+      summary: Get Call
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/get-call.html
+      parameters:
+      - name: call_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/calls/{call_id}/end:
+    post:
+      operationId: calls.end
+      summary: End Call
+      tags:
+      - Calls
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/calls/end-call.html
+      parameters:
+      - name: call_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: Recorded in call history
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats:
+    get:
+      operationId: chats.list
+      summary: List Chats
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/list-chats.html
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: number
+          description: Page number
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: number
+          description: Results per page (max 100)
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by session status
+          enum:
+          - active
+          - completed
+          - abandoned
+      - name: channel
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by channel
+          enum:
+          - web
+          - whatsapp
+          - telegram
+          - messenger
+          - api
+      - name: sentiment
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by sentiment
+          enum:
+          - positive
+          - neutral
+          - negative
+      - name: date_range
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Predefined date range
+          enum:
+          - today
+          - yesterday
+          - last_7_days
+          - last_30_days
+          - this_month
+      - name: workflow_id
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by agent/workflow
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Search in customer info
+      - name: sort_by
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Field to sort by
+          enum:
+          - created_at
+          - ended_at
+          - message_count
+          - status
+          - channel
+      - name: sort_order
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Sort direction
+          enum:
+          - desc
+          - asc
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedList'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats/start:
+    post:
+      operationId: chats.start
+      summary: Start Chat
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/start-chat.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workflow_id:
+                  type: string
+                  description: UUID of the agent to handle this chat
+                channel:
+                  type: string
+                  description: Communication channel
+                  enum:
+                  - api
+                  - web
+                  - whatsapp
+                  - telegram
+                  - messenger
+                customer_id:
+                  type: string
+                  description: Your customer identifier
+                customer_name:
+                  type: string
+                  description: Customer display name
+                customer_email:
+                  type: string
+                  description: Customer email address
+                customer_phone:
+                  type: string
+                  description: Customer phone number
+                initial_message:
+                  type: string
+                  description: Send first message immediately
+                session_vars:
+                  description: Pre-populate session variables
+                metadata:
+                  description: Custom metadata
+              required:
+              - workflow_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats/stats:
+    get:
+      operationId: chats.stats
+      summary: Chat Stats
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/chat-stats.html
+      parameters:
+      - name: date_range
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Predefined date range
+          enum:
+          - last_30_days
+          - today
+          - yesterday
+          - last_7_days
+          - this_month
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Custom start date (ISO 8601)
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Custom end date (ISO 8601)
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats/{session_id}:
+    get:
+      operationId: chats.get
+      summary: Get Chat
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/get-chat.html
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats/{session_id}/end:
+    post:
+      operationId: chats.end
+      summary: End Chat
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/end-chat.html
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: Why the session is ending
+                  enum:
+                  - completed
+                  - user_ended
+                  - agent_ended
+                  - timeout
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/chats/{session_id}/message:
+    post:
+      operationId: chats.send_message
+      summary: Send Message
+      tags:
+      - Chats
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/chats/send-message.html
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: The message to send to the AI agent
+              required:
+              - message
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-numbers:
+    get:
+      operationId: phone_numbers.list
+      summary: List Numbers
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/list-numbers.html
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-numbers/sip-trunk:
+    post:
+      operationId: phone_numbers.create_sip_trunk
+      summary: SIP Trunk
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/sip-trunk.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone_number:
+                  type: string
+                  description: E.164 format phone number
+                sip_uri:
+                  type: string
+                  description: Your provider's SIP server
+                sip_username:
+                  type: string
+                  description: Only if your provider needs a login (give both or neither)
+                sip_password:
+                  type: string
+                  description: Password for that login
+                  format: password
+                sip_protocol:
+                  type: string
+                  description: SIP transport protocol
+                  enum:
+                  - UDP
+                  - TCP
+                  - TLS
+                nickname:
+                  type: string
+                  description: Friendly name for this trunk
+              required:
+              - phone_number
+              - sip_uri
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-numbers/{id}:
+    delete:
+      operationId: phone_numbers.delete
+      summary: Delete Number
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/delete-number.html
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: phone_numbers.get
+      summary: Get Number
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/get-number.html
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: phone_numbers.update
+      summary: Update Number
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/update-number.html
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workflow_id:
+                  type: string
+                  description: Agent/workflow to handle calls
+                friendly_name:
+                  type: string
+                  description: Human-readable name
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-numbers/{id}/forwarding:
+    put:
+      operationId: phone_numbers.set_forwarding
+      summary: Update Forwarding
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/forwarding.html
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                inbound_action:
+                  type: string
+                  description: How to handle incoming calls
+                  enum:
+                  - workflow
+                  - forward_workflow
+                  - forward_number
+                  - reject
+                forward_to_workflow_id:
+                  type: string
+                  description: Target workflow UUID
+                forward_to_number:
+                  type: string
+                  description: E.164 format (for forward_number)
+                forward_ring_timeout:
+                  type: number
+                  description: Seconds to ring (max 120)
+              required:
+              - inbound_action
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: phone_numbers.get_forwarding
+      summary: Get call forwarding
+      tags:
+      - Phone numbers
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-providers:
+    get:
+      operationId: phone_providers.list
+      summary: List Providers
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/list-providers.html
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/phone-providers/{provider}:
+    get:
+      operationId: phone_providers.get
+      summary: Get Provider
+      tags:
+      - Phone numbers
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/phone-numbers/get-provider.html
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/enhance:
+    post:
+      operationId: tts.enhance
+      summary: Enhance Text
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/enhance.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: The text you want to add expression tags to
+                provider:
+                  type: string
+                  description: TTS provider to format expressions for
+                  default: elevenlabs
+                  enum:
+                  - elevenlabs
+                  - minimax
+                model:
+                  type: string
+                  description: Model that supports expression tags
+                  default: eleven_v3
+              required:
+              - text
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/generate:
+    post:
+      operationId: tts.generate
+      summary: Create Speech
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/create-speech.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: The text to convert to speech (max 5,000 chars)
+                provider:
+                  type: string
+                  description: TTS provider to use
+                  default: elevenlabs
+                  enum:
+                  - elevenlabs
+                  - openai
+                  - minimax
+                model:
+                  type: string
+                  description: Model to use for generation
+                  default: eleven_multilingual_v2
+                voice_id:
+                  type: string
+                  description: Voice identifier (e.g., Sarah)
+                  default: EXAVITQu4vr4xnSDxMaL
+                settings:
+                  type: object
+                  description: Voice settings (provider specific)
+                  properties:
+                    speed:
+                      type: number
+                      description: Speech speed multiplier
+                      default: 1
+                      minimum: 0.5
+                      maximum: 2
+                    stability:
+                      type: number
+                      description: Voice consistency (ElevenLabs only)
+                      default: 0.5
+                      minimum: 0
+                      maximum: 1
+                    similarity_boost:
+                      type: number
+                      description: Voice clarity boost (ElevenLabs only)
+                      default: 0.75
+                      minimum: 0
+                      maximum: 1
+                noise_type:
+                  type: string
+                  default: none
+                  description: Background noise to mix in
+                noise_volume:
+                  type: number
+                  default: 0.3
+                  minimum: 0
+                  maximum: 1
+              required:
+              - text
+              - voice_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  audio_url:
+                    type: string
+                    format: uri
+                  duration_estimate:
+                    type: number
+                  credits_used:
+                    type: number
+                  tts_id:
+                    type: integer
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/model-settings/{model_id}:
+    get:
+      operationId: tts.model_settings
+      summary: Model Settings
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/model-settings.html
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/multi-voice:
+    post:
+      operationId: tts.multi_voice
+      summary: Multi-Voice
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/multi-voice.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                segments:
+                  description: Array of segment objects with text, voice_id, provider, and model
+                settings:
+                  type: object
+              required:
+              - segments
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/preview:
+    post:
+      operationId: tts.preview
+      summary: Preview Voice
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/preview-voice.html
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                voice_id:
+                  type: string
+                  description: Voice ID to preview
+                provider:
+                  type: string
+                  description: TTS provider
+                  default: elevenlabs
+                  enum:
+                  - elevenlabs
+                  - openai
+                  - minimax
+                text:
+                  type: string
+                  description: Custom text (max 100 chars). Leave empty for auto-generated preview.
+                model:
+                  type: string
+                settings:
+                  type: object
+              required:
+              - voice_id
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/providers:
+    get:
+      operationId: tts.providers
+      summary: List Providers
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/list-providers.html
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/status/{tts_id}:
+    get:
+      operationId: tts.status
+      summary: Check Status
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/status.html
+      parameters:
+      - name: tts_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/user-settings:
+    get:
+      operationId: tts.user_settings
+      summary: Get User Settings
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/user-settings.html
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: tts.update_user_settings
+      summary: Update TTS user settings
+      tags:
+      - Text to speech
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                default_model: {}
+                default_provider: {}
+                noise_type: {}
+                noise_volume: {}
+                output_format: {}
+                selected_model_option_id: {}
+                selected_voice_id: {}
+                similarity_boost: {}
+                speed: {}
+                stability: {}
+                style: {}
+      responses:
+        '200':
+          description: Success
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/tts/voices:
+    get:
+      operationId: tts.voices
+      summary: List Voices
+      tags:
+      - Text to speech
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/tts/list-voices.html
+      parameters:
+      - name: provider
+        in: query
+        required: true
+        schema:
+          type: string
+          description: TTS provider to fetch voices for
+          default: elevenlabs
+          enum:
+          - elevenlabs
+          - openai
+          - minimax
+      - name: model
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/voices:
+    get:
+      operationId: voices.list
+      summary: List Voices
+      tags:
+      - Voices
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/voice/list-voices.html
+      parameters:
+      - name: provider
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Filter by provider
+          enum:
+          - elevenlabs
+          - minimax
+      - name: include_inactive
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Include deactivated voices
+          enum:
+          - 'true'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/voices/clone:
+    post:
+      operationId: voices.clone
+      summary: Clone Voice
+      tags:
+      - Voices
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/voice/clone-voice.html
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name for the cloned voice
+                provider:
+                  type: string
+                  description: Provider to clone to
+                  default: elevenlabs
+                  enum:
+                  - elevenlabs
+                  - minimax
+                audio_files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: Audio file for voice cloning
+                description:
+                  type: string
+                  description: Voice description
+                language:
+                  type: string
+                  description: Language code
+                  default: en
+                gender:
+                  type: string
+                  description: Voice gender
+                  enum:
+                  - male
+                  - female
+                  - neutral
+              required:
+              - name
+              - provider
+              - audio_files
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/voices/{voice_id}:
+    delete:
+      operationId: voices.delete
+      summary: Delete Voice
+      tags:
+      - Voices
+      externalDocs:
+        url: https://dotclone.com/pages/api-reference/voice/delete-voice.html
+      parameters:
+      - name: voice_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: Secret API key (sk_live_...). Also accepted as the X-API-Key header.
+  schemas:
+    PagedList:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            type: object
+    Error:
+      type: object
+      description: One of these keys carries the message
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+        message:
+          type: string
+        success:
+          type: boolean
+  responses:
+    Error:
+      description: Error (400 bad request, 401 bad key, 402 not enough credit, 403, 404, 409, 429 rate limit with Retry-After,
+        5xx)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

@@ -1,0 +1,2463 @@
+[
+ {
+  "page": "agents/create-agent",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents",
+  "method": "POST",
+  "title": "Create Agent",
+  "authRequired": true,
+  "responseType": "json",
+  "bodyParams": [
+   {
+    "name": "agent_name",
+    "type": "text",
+    "required": true,
+    "label": "Agent Name",
+    "placeholder": "My AI Agent",
+    "description": "Name of the agent"
+   },
+   {
+    "name": "agent_type",
+    "type": "select",
+    "required": false,
+    "label": "Agent Type",
+    "options": [
+     {
+      "value": "voice",
+      "label": "Voice"
+     },
+     {
+      "value": "chat",
+      "label": "Chat"
+     },
+     {
+      "value": "voice_chat",
+      "label": "Voice + Chat"
+     }
+    ],
+    "default": "voice",
+    "description": "Type of agent"
+   },
+   {
+    "name": "workflow_type",
+    "type": "select",
+    "required": false,
+    "label": "Workflow Type",
+    "options": [
+     {
+      "value": "single_prompt",
+      "label": "Single Prompt"
+     },
+     {
+      "value": "conversation_flow",
+      "label": "Conversation Flow"
+     }
+    ],
+    "default": "single_prompt",
+    "description": "Workflow type"
+   },
+   {
+    "name": "system_prompt",
+    "type": "textarea",
+    "required": false,
+    "label": "System Prompt",
+    "placeholder": "You are a helpful assistant...",
+    "description": "System prompt for single_prompt agents"
+   },
+   {
+    "name": "global_settings",
+    "type": "json",
+    "required": false,
+    "label": "Global Settings",
+    "placeholder": "{\"language\": \"en-US\", \"model\": \"gpt-4o\"}",
+    "description": "Agent configuration object"
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "agents/delete-agent",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents/{agent_id}",
+  "method": "DELETE",
+  "title": "Delete Agent",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "agent_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "The unique identifier of the agent to delete"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "agents/get-agent",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents/{agent_id}",
+  "method": "GET",
+  "title": "Get Agent",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "agent_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "The unique identifier of the agent"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "agents/list-agents",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents",
+  "method": "GET",
+  "title": "List Agents",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "agent_type",
+    "type": "select",
+    "required": false,
+    "label": "Agent Type",
+    "options": [
+     {
+      "value": "",
+      "label": "All Types"
+     },
+     {
+      "value": "voice",
+      "label": "Voice"
+     },
+     {
+      "value": "chat",
+      "label": "Chat"
+     },
+     {
+      "value": "voice_chat",
+      "label": "Voice + Chat"
+     }
+    ],
+    "default": "",
+    "description": "Filter by agent type"
+   },
+   {
+    "name": "workflow_type",
+    "type": "select",
+    "required": false,
+    "label": "Workflow Type",
+    "options": [
+     {
+      "value": "",
+      "label": "All Workflows"
+     },
+     {
+      "value": "single_prompt",
+      "label": "Single Prompt"
+     },
+     {
+      "value": "conversation_flow",
+      "label": "Conversation Flow"
+     }
+    ],
+    "default": "",
+    "description": "Filter by workflow type"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "agents/publish-agent",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents/{agent_id}/publish",
+  "method": "POST",
+  "title": "Publish Agent",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "agent_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "The unique identifier of the agent"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "phone_number_id",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number ID",
+    "placeholder": "pn_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "ID of the phone number to publish to"
+   }
+  ],
+  "queryParams": []
+ },
+ {
+  "page": "agents/update-agent",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agents/{agent_id}",
+  "method": "PUT",
+  "title": "Update Agent",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "agent_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "The unique identifier of the agent"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "agent_name",
+    "type": "text",
+    "required": false,
+    "label": "Agent Name",
+    "placeholder": "Updated Agent Name",
+    "description": "New name for the agent"
+   },
+   {
+    "name": "system_prompt",
+    "type": "textarea",
+    "required": false,
+    "label": "System Prompt",
+    "placeholder": "You are a helpful assistant...",
+    "description": "Updated system prompt"
+   },
+   {
+    "name": "global_settings",
+    "type": "json",
+    "required": false,
+    "label": "Global Settings",
+    "placeholder": "{\"language\": \"en-US\", \"model\": \"gpt-4o\"}",
+    "description": "Updated configuration"
+   }
+  ],
+  "queryParams": []
+ },
+ {
+  "page": "calls/call-stats",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/stats",
+  "method": "GET",
+  "title": "Call Stats",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "date_range",
+    "type": "select",
+    "required": false,
+    "label": "Date Range",
+    "options": [
+     {
+      "value": "last_30_days",
+      "label": "Last 30 Days"
+     },
+     {
+      "value": "today",
+      "label": "Today"
+     },
+     {
+      "value": "yesterday",
+      "label": "Yesterday"
+     },
+     {
+      "value": "last_7_days",
+      "label": "Last 7 Days"
+     },
+     {
+      "value": "this_month",
+      "label": "This Month"
+     }
+    ],
+    "default": "last_30_days",
+    "description": "Predefined date range"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "calls/cancel-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}/cancel",
+  "method": "POST",
+  "title": "Cancel Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to cancel"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "reason",
+    "type": "text",
+    "required": false,
+    "label": "Reason",
+    "placeholder": "Optional reason for cancellation",
+    "description": "Recorded for your reference"
+   }
+  ]
+ },
+ {
+  "page": "calls/create-call",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/create",
+  "method": "POST",
+  "title": "Create Call",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [],
+  "bodyParams": [
+   {
+    "name": "workflow_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "f1e2d3c4-b5a6-7890-abcd-ef1234567890",
+    "description": "UUID of the published agent"
+   },
+   {
+    "name": "to_number",
+    "type": "text",
+    "required": true,
+    "label": "To Number",
+    "placeholder": "+14155551234",
+    "description": "Phone number to call (E.164 format)"
+   },
+   {
+    "name": "max_duration_seconds",
+    "type": "number",
+    "required": false,
+    "label": "Max Duration (seconds)",
+    "default": 300,
+    "description": "Maximum call duration (default: 300)"
+   },
+   {
+    "name": "scheduled_at",
+    "type": "text",
+    "required": false,
+    "label": "Scheduled At",
+    "placeholder": "2024-01-20T14:30:00Z",
+    "description": "ISO 8601 datetime to schedule call"
+   }
+  ]
+ },
+ {
+  "page": "calls/create-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns",
+  "method": "POST",
+  "title": "Create Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [],
+  "bodyParams": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "Campaign Name",
+    "placeholder": "January Appointment Reminders",
+    "description": "Name for your reference"
+   },
+   {
+    "name": "workflow_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "f1e2d3c4-b5a6-7890-abcd-ef1234567890",
+    "description": "UUID of the published agent"
+   },
+   {
+    "name": "phone_numbers",
+    "type": "json",
+    "required": true,
+    "label": "Phone Numbers",
+    "default": "[{\"phone\": \"+14155551234\"}]",
+    "description": "Array of {phone, variables} objects"
+   },
+   {
+    "name": "max_concurrent_calls",
+    "type": "number",
+    "required": false,
+    "label": "Max Concurrent Calls",
+    "default": 1,
+    "description": "Simultaneous calls (1-50)"
+   },
+   {
+    "name": "max_duration_seconds",
+    "type": "number",
+    "required": false,
+    "label": "Max Duration (seconds)",
+    "default": 300,
+    "description": "Max duration per call"
+   },
+   {
+    "name": "scheduled_at",
+    "type": "text",
+    "required": false,
+    "label": "Scheduled At",
+    "placeholder": "2024-01-20T09:00:00Z",
+    "description": "ISO 8601 datetime to auto-start"
+   },
+   {
+    "name": "retry_enabled",
+    "type": "boolean",
+    "required": false,
+    "label": "Enable Retries",
+    "default": false,
+    "description": "Auto-retry failed calls"
+   },
+   {
+    "name": "max_retries",
+    "type": "number",
+    "required": false,
+    "label": "Max Retries",
+    "default": 0,
+    "description": "Retry attempts (0-5)"
+   }
+  ]
+ },
+ {
+  "page": "calls/delete-call",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/{call_id}",
+  "method": "DELETE",
+  "title": "Delete Call",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "call_id",
+    "type": "text",
+    "required": true,
+    "label": "Call ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "UUID of the call to delete"
+   }
+  ]
+ },
+ {
+  "page": "calls/delete-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}",
+  "method": "DELETE",
+  "title": "Delete Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to delete"
+   }
+  ]
+ },
+ {
+  "page": "calls/end-call",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/{call_id}/end",
+  "method": "POST",
+  "title": "End Call",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [
+   {
+    "name": "call_id",
+    "type": "text",
+    "required": true,
+    "label": "Call ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "UUID of the call to end"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "reason",
+    "type": "text",
+    "required": false,
+    "label": "Reason",
+    "placeholder": "Optional reason for ending the call",
+    "description": "Recorded in call history"
+   }
+  ]
+ },
+ {
+  "page": "calls/get-call",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/{call_id}",
+  "method": "GET",
+  "title": "Get Call",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "call_id",
+    "type": "text",
+    "required": true,
+    "label": "Call ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "UUID of the call to retrieve"
+   }
+  ]
+ },
+ {
+  "page": "calls/get-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}",
+  "method": "GET",
+  "title": "Get Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to retrieve"
+   }
+  ]
+ },
+ {
+  "page": "calls/list-calls",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls",
+  "method": "GET",
+  "title": "List Calls",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "page",
+    "type": "number",
+    "required": false,
+    "label": "Page",
+    "default": 1,
+    "description": "Page number"
+   },
+   {
+    "name": "page_size",
+    "type": "number",
+    "required": false,
+    "label": "Page Size",
+    "default": 20,
+    "description": "Results per page (max 100)"
+   },
+   {
+    "name": "call_type",
+    "type": "select",
+    "required": false,
+    "label": "Call Type",
+    "options": [
+     {
+      "value": "",
+      "label": "All Types"
+     },
+     {
+      "value": "inbound",
+      "label": "Inbound"
+     },
+     {
+      "value": "outbound",
+      "label": "Outbound"
+     }
+    ],
+    "default": "",
+    "description": "Filter by call direction"
+   },
+   {
+    "name": "status",
+    "type": "select",
+    "required": false,
+    "label": "Status",
+    "options": [
+     {
+      "value": "",
+      "label": "All Statuses"
+     },
+     {
+      "value": "completed",
+      "label": "Completed"
+     },
+     {
+      "value": "in_progress",
+      "label": "In Progress"
+     },
+     {
+      "value": "failed",
+      "label": "Failed"
+     },
+     {
+      "value": "no_answer",
+      "label": "No Answer"
+     },
+     {
+      "value": "busy",
+      "label": "Busy"
+     }
+    ],
+    "default": "",
+    "description": "Filter by call status"
+   },
+   {
+    "name": "date_range",
+    "type": "select",
+    "required": false,
+    "label": "Date Range",
+    "options": [
+     {
+      "value": "",
+      "label": "All Time"
+     },
+     {
+      "value": "today",
+      "label": "Today"
+     },
+     {
+      "value": "yesterday",
+      "label": "Yesterday"
+     },
+     {
+      "value": "last_7_days",
+      "label": "Last 7 Days"
+     },
+     {
+      "value": "last_30_days",
+      "label": "Last 30 Days"
+     },
+     {
+      "value": "this_month",
+      "label": "This Month"
+     }
+    ],
+    "default": "",
+    "description": "Predefined date range"
+   },
+   {
+    "name": "sentiment",
+    "type": "select",
+    "required": false,
+    "label": "Sentiment",
+    "options": [
+     {
+      "value": "",
+      "label": "All Sentiments"
+     },
+     {
+      "value": "positive",
+      "label": "Positive"
+     },
+     {
+      "value": "neutral",
+      "label": "Neutral"
+     },
+     {
+      "value": "negative",
+      "label": "Negative"
+     }
+    ],
+    "default": "",
+    "description": "Filter by sentiment"
+   },
+   {
+    "name": "ordering",
+    "type": "select",
+    "required": false,
+    "label": "Sort By",
+    "options": [
+     {
+      "value": "-start_time",
+      "label": "Newest First"
+     },
+     {
+      "value": "start_time",
+      "label": "Oldest First"
+     },
+     {
+      "value": "-duration",
+      "label": "Longest First"
+     },
+     {
+      "value": "duration",
+      "label": "Shortest First"
+     }
+    ],
+    "default": "-start_time",
+    "description": "Sort order"
+   },
+   {
+    "name": "search",
+    "type": "text",
+    "required": false,
+    "label": "Search",
+    "default": "",
+    "description": "Search phone numbers or transcripts"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "calls/list-campaigns",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns",
+  "method": "GET",
+  "title": "List Campaigns",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "status",
+    "type": "select",
+    "required": false,
+    "label": "Status",
+    "options": [
+     {
+      "value": "",
+      "label": "All Statuses"
+     },
+     {
+      "value": "draft",
+      "label": "Draft"
+     },
+     {
+      "value": "scheduled",
+      "label": "Scheduled"
+     },
+     {
+      "value": "running",
+      "label": "Running"
+     },
+     {
+      "value": "paused",
+      "label": "Paused"
+     },
+     {
+      "value": "completed",
+      "label": "Completed"
+     },
+     {
+      "value": "cancelled",
+      "label": "Cancelled"
+     }
+    ],
+    "description": "Filter by campaign status"
+   },
+   {
+    "name": "offset",
+    "type": "number",
+    "required": false,
+    "label": "Page",
+    "default": 1,
+    "description": "Page number"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "label": "Page Size",
+    "default": 20,
+    "description": "Results per page (max 100)"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "calls/pause-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}/pause",
+  "method": "POST",
+  "title": "Pause Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to pause"
+   }
+  ]
+ },
+ {
+  "page": "calls/start-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}/start",
+  "method": "POST",
+  "title": "Start Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to start"
+   }
+  ]
+ },
+ {
+  "page": "calls/update-campaign",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/calls/campaigns/{campaign_id}",
+  "method": "PUT",
+  "title": "Update Campaign",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "required": true,
+    "label": "Campaign ID",
+    "placeholder": "c1d2e3f4-a5b6-7890-abcd-ef1234567890",
+    "description": "UUID of the campaign to update"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": false,
+    "label": "Name",
+    "placeholder": "Updated Campaign Name",
+    "description": "New campaign name"
+   },
+   {
+    "name": "max_concurrent_calls",
+    "type": "number",
+    "required": false,
+    "label": "Max Concurrent Calls",
+    "placeholder": "5",
+    "description": "Simultaneous calls (1-50)"
+   },
+   {
+    "name": "max_duration_seconds",
+    "type": "number",
+    "required": false,
+    "label": "Max Duration (seconds)",
+    "placeholder": "300",
+    "description": "Max duration per call"
+   },
+   {
+    "name": "scheduled_at",
+    "type": "text",
+    "required": false,
+    "label": "Scheduled At",
+    "placeholder": "2024-02-01T09:00:00Z",
+    "description": "ISO 8601 datetime or null"
+   },
+   {
+    "name": "retry_enabled",
+    "type": "boolean",
+    "required": false,
+    "label": "Enable Retries",
+    "description": "Auto-retry failed calls"
+   },
+   {
+    "name": "max_retries",
+    "type": "number",
+    "required": false,
+    "label": "Max Retries",
+    "placeholder": "2",
+    "description": "Retry attempts (0-5)"
+   },
+   {
+    "name": "phone_numbers",
+    "type": "json",
+    "required": false,
+    "label": "Phone Numbers",
+    "placeholder": "[{\"phone\": \"+1...\"}]",
+    "description": "Replace entire recipient list"
+   }
+  ]
+ },
+ {
+  "page": "chats/chat-stats",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats/stats",
+  "method": "GET",
+  "title": "Chat Stats",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [],
+  "bodyParams": [],
+  "queryParams": [
+   {
+    "name": "date_range",
+    "type": "select",
+    "required": false,
+    "label": "Date Range",
+    "options": [
+     {
+      "value": "last_30_days",
+      "label": "Last 30 Days (default)"
+     },
+     {
+      "value": "today",
+      "label": "Today"
+     },
+     {
+      "value": "yesterday",
+      "label": "Yesterday"
+     },
+     {
+      "value": "last_7_days",
+      "label": "Last 7 Days"
+     },
+     {
+      "value": "this_month",
+      "label": "This Month"
+     }
+    ],
+    "description": "Predefined date range"
+   },
+   {
+    "name": "date_from",
+    "type": "text",
+    "required": false,
+    "label": "Date From",
+    "placeholder": "2024-01-01T00:00:00Z",
+    "description": "Custom start date (ISO 8601)"
+   },
+   {
+    "name": "date_to",
+    "type": "text",
+    "required": false,
+    "label": "Date To",
+    "placeholder": "2024-01-31T23:59:59Z",
+    "description": "Custom end date (ISO 8601)"
+   }
+  ]
+ },
+ {
+  "page": "chats/end-chat",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats/{session_id}/end",
+  "method": "POST",
+  "title": "End Chat",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [
+   {
+    "name": "session_id",
+    "type": "text",
+    "required": true,
+    "label": "Session ID",
+    "placeholder": "chat_8f2a9c4b1d3e5f7a",
+    "description": "The chat session to end"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "reason",
+    "type": "select",
+    "required": false,
+    "label": "End Reason",
+    "options": [
+     {
+      "value": "completed",
+      "label": "Completed (default)"
+     },
+     {
+      "value": "user_ended",
+      "label": "User Ended"
+     },
+     {
+      "value": "agent_ended",
+      "label": "Agent Ended"
+     },
+     {
+      "value": "timeout",
+      "label": "Timeout"
+     }
+    ],
+    "description": "Why the session is ending"
+   }
+  ]
+ },
+ {
+  "page": "chats/get-chat",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats/{session_id}",
+  "method": "GET",
+  "title": "Get Chat",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": [
+   {
+    "name": "session_id",
+    "type": "text",
+    "required": true,
+    "label": "Session ID",
+    "placeholder": "chat_8f2a9c4b1d3e5f7a",
+    "description": "Session ID or UUID of the chat"
+   }
+  ]
+ },
+ {
+  "page": "chats/list-chats",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats",
+  "method": "GET",
+  "title": "List Chats",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "page",
+    "type": "number",
+    "required": false,
+    "label": "Page",
+    "placeholder": "1",
+    "description": "Page number"
+   },
+   {
+    "name": "page_size",
+    "type": "number",
+    "required": false,
+    "label": "Page Size",
+    "placeholder": "25",
+    "description": "Results per page (max 100)"
+   },
+   {
+    "name": "status",
+    "type": "select",
+    "required": false,
+    "label": "Status",
+    "options": [
+     {
+      "value": "",
+      "label": "All statuses"
+     },
+     {
+      "value": "active",
+      "label": "Active"
+     },
+     {
+      "value": "completed",
+      "label": "Completed"
+     },
+     {
+      "value": "abandoned",
+      "label": "Abandoned"
+     }
+    ],
+    "description": "Filter by session status"
+   },
+   {
+    "name": "channel",
+    "type": "select",
+    "required": false,
+    "label": "Channel",
+    "options": [
+     {
+      "value": "",
+      "label": "All channels"
+     },
+     {
+      "value": "web",
+      "label": "Web Widget"
+     },
+     {
+      "value": "whatsapp",
+      "label": "WhatsApp"
+     },
+     {
+      "value": "telegram",
+      "label": "Telegram"
+     },
+     {
+      "value": "messenger",
+      "label": "Messenger"
+     },
+     {
+      "value": "api",
+      "label": "API"
+     }
+    ],
+    "description": "Filter by channel"
+   },
+   {
+    "name": "sentiment",
+    "type": "select",
+    "required": false,
+    "label": "Sentiment",
+    "options": [
+     {
+      "value": "",
+      "label": "All sentiments"
+     },
+     {
+      "value": "positive",
+      "label": "Positive"
+     },
+     {
+      "value": "neutral",
+      "label": "Neutral"
+     },
+     {
+      "value": "negative",
+      "label": "Negative"
+     }
+    ],
+    "description": "Filter by sentiment"
+   },
+   {
+    "name": "date_range",
+    "type": "select",
+    "required": false,
+    "label": "Date Range",
+    "options": [
+     {
+      "value": "",
+      "label": "Select range"
+     },
+     {
+      "value": "today",
+      "label": "Today"
+     },
+     {
+      "value": "yesterday",
+      "label": "Yesterday"
+     },
+     {
+      "value": "last_7_days",
+      "label": "Last 7 Days"
+     },
+     {
+      "value": "last_30_days",
+      "label": "Last 30 Days"
+     },
+     {
+      "value": "this_month",
+      "label": "This Month"
+     }
+    ],
+    "description": "Predefined date range"
+   },
+   {
+    "name": "workflow_id",
+    "type": "text",
+    "required": false,
+    "label": "Agent ID",
+    "placeholder": "UUID of agent",
+    "description": "Filter by agent/workflow"
+   },
+   {
+    "name": "search",
+    "type": "text",
+    "required": false,
+    "label": "Search",
+    "placeholder": "Customer name, email, phone...",
+    "description": "Search in customer info"
+   },
+   {
+    "name": "sort_by",
+    "type": "select",
+    "required": false,
+    "label": "Sort By",
+    "options": [
+     {
+      "value": "created_at",
+      "label": "Created At"
+     },
+     {
+      "value": "ended_at",
+      "label": "Ended At"
+     },
+     {
+      "value": "message_count",
+      "label": "Message Count"
+     },
+     {
+      "value": "status",
+      "label": "Status"
+     },
+     {
+      "value": "channel",
+      "label": "Channel"
+     }
+    ],
+    "description": "Field to sort by"
+   },
+   {
+    "name": "sort_order",
+    "type": "select",
+    "required": false,
+    "label": "Sort Order",
+    "options": [
+     {
+      "value": "desc",
+      "label": "Descending"
+     },
+     {
+      "value": "asc",
+      "label": "Ascending"
+     }
+    ],
+    "description": "Sort direction"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "chats/send-message",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats/{session_id}/message",
+  "method": "POST",
+  "title": "Send Message",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [
+   {
+    "name": "session_id",
+    "type": "text",
+    "required": true,
+    "label": "Session ID",
+    "placeholder": "chat_8f2a9c4b1d3e5f7a",
+    "description": "Active chat session ID"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "message",
+    "type": "textarea",
+    "required": true,
+    "label": "Message",
+    "placeholder": "Enter your message here...",
+    "description": "The message to send to the AI agent"
+   }
+  ]
+ },
+ {
+  "page": "chats/start-chat",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/chats/start",
+  "method": "POST",
+  "title": "Start Chat",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "pathParams": [],
+  "bodyParams": [
+   {
+    "name": "workflow_id",
+    "type": "text",
+    "required": true,
+    "label": "Agent ID",
+    "placeholder": "f1e2d3c4-b5a6-7890-abcd-ef1234567890",
+    "description": "UUID of the agent to handle this chat"
+   },
+   {
+    "name": "channel",
+    "type": "select",
+    "required": false,
+    "label": "Channel",
+    "options": [
+     {
+      "value": "api",
+      "label": "API (default)"
+     },
+     {
+      "value": "web",
+      "label": "Web Widget"
+     },
+     {
+      "value": "whatsapp",
+      "label": "WhatsApp"
+     },
+     {
+      "value": "telegram",
+      "label": "Telegram"
+     },
+     {
+      "value": "messenger",
+      "label": "Messenger"
+     }
+    ],
+    "description": "Communication channel"
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "required": false,
+    "label": "Customer ID",
+    "placeholder": "cust_123456",
+    "description": "Your customer identifier"
+   },
+   {
+    "name": "customer_name",
+    "type": "text",
+    "required": false,
+    "label": "Customer Name",
+    "placeholder": "John Smith",
+    "description": "Customer display name"
+   },
+   {
+    "name": "customer_email",
+    "type": "text",
+    "required": false,
+    "label": "Customer Email",
+    "placeholder": "john@example.com",
+    "description": "Customer email address"
+   },
+   {
+    "name": "customer_phone",
+    "type": "text",
+    "required": false,
+    "label": "Customer Phone",
+    "placeholder": "+1234567890",
+    "description": "Customer phone number"
+   },
+   {
+    "name": "initial_message",
+    "type": "textarea",
+    "required": false,
+    "label": "Initial Message",
+    "placeholder": "Hi, I need help with...",
+    "description": "Send first message immediately"
+   },
+   {
+    "name": "session_vars",
+    "type": "json",
+    "required": false,
+    "label": "Session Variables",
+    "placeholder": "{\"key\": \"value\"}",
+    "description": "Pre-populate session variables"
+   },
+   {
+    "name": "metadata",
+    "type": "json",
+    "required": false,
+    "label": "Metadata",
+    "placeholder": "{\"source\": \"mobile_app\"}",
+    "description": "Custom metadata"
+   }
+  ]
+ },
+ {
+  "page": "phone-numbers/delete-number",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers/{id}",
+  "method": "DELETE",
+  "title": "Delete Number",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "id",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number ID",
+    "placeholder": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
+    "description": "UUID of the phone number to delete"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "phone-numbers/forwarding",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers/{id}/forwarding",
+  "method": "PUT",
+  "title": "Update Forwarding",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "id",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number ID",
+    "placeholder": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
+    "description": "UUID of the phone number"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "inbound_action",
+    "type": "select",
+    "required": true,
+    "label": "Inbound Action",
+    "options": [
+     {
+      "value": "workflow",
+      "label": "Workflow (default)"
+     },
+     {
+      "value": "forward_workflow",
+      "label": "Forward to Workflow"
+     },
+     {
+      "value": "forward_number",
+      "label": "Forward to Number"
+     },
+     {
+      "value": "reject",
+      "label": "Reject Calls"
+     }
+    ],
+    "description": "How to handle incoming calls"
+   },
+   {
+    "name": "forward_to_workflow_id",
+    "type": "text",
+    "required": false,
+    "label": "Forward Workflow ID",
+    "placeholder": "UUID (for forward_workflow)",
+    "description": "Target workflow UUID"
+   },
+   {
+    "name": "forward_to_number",
+    "type": "text",
+    "required": false,
+    "label": "Forward to Number",
+    "placeholder": "+15551234567",
+    "description": "E.164 format (for forward_number)"
+   },
+   {
+    "name": "forward_ring_timeout",
+    "type": "number",
+    "required": false,
+    "label": "Ring Timeout",
+    "placeholder": "30",
+    "description": "Seconds to ring (max 120)"
+   }
+  ],
+  "queryParams": []
+ },
+ {
+  "page": "phone-numbers/get-number",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers/{id}",
+  "method": "GET",
+  "title": "Get Number",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "id",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number ID",
+    "placeholder": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
+    "description": "UUID of the phone number"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "phone-numbers/get-provider",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-providers/{provider}",
+  "method": "GET",
+  "title": "Get Provider",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "provider",
+    "type": "select",
+    "required": true,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "twilio",
+      "label": "Twilio"
+     }
+    ],
+    "description": "Phone provider to retrieve"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "phone-numbers/list-numbers",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers",
+  "method": "GET",
+  "title": "List Numbers",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "phone-numbers/list-providers",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-providers",
+  "method": "GET",
+  "title": "List Providers",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "phone-numbers/sip-trunk",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers/sip-trunk",
+  "method": "POST",
+  "title": "SIP Trunk",
+  "authRequired": true,
+  "responseType": "json",
+  "bodyParams": [
+   {
+    "name": "phone_number",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number",
+    "placeholder": "+14155551234",
+    "description": "E.164 format phone number"
+   },
+   {
+    "name": "sip_uri",
+    "type": "text",
+    "required": true,
+    "label": "SIP URI",
+    "placeholder": "sip.yourprovider.com",
+    "description": "Your provider's SIP server"
+   },
+   {
+    "name": "sip_username",
+    "type": "text",
+    "required": false,
+    "label": "SIP Username",
+    "placeholder": "your_username",
+    "description": "Only if your provider needs a login (give both or neither)"
+   },
+   {
+    "name": "sip_password",
+    "type": "password",
+    "required": false,
+    "label": "SIP Password",
+    "placeholder": "••••••••",
+    "description": "Password for that login"
+   },
+   {
+    "name": "sip_protocol",
+    "type": "select",
+    "required": false,
+    "label": "Protocol",
+    "options": [
+     {
+      "value": "UDP",
+      "label": "UDP (default)"
+     },
+     {
+      "value": "TCP",
+      "label": "TCP"
+     },
+     {
+      "value": "TLS",
+      "label": "TLS (encrypted)"
+     }
+    ],
+    "description": "SIP transport protocol"
+   },
+   {
+    "name": "nickname",
+    "type": "text",
+    "required": false,
+    "label": "Nickname",
+    "placeholder": "Office Main Line",
+    "description": "Friendly name for this trunk"
+   }
+  ],
+  "pathParams": [],
+  "queryParams": []
+ },
+ {
+  "page": "phone-numbers/update-number",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/phone-numbers/{id}",
+  "method": "PATCH",
+  "title": "Update Number",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "id",
+    "type": "text",
+    "required": true,
+    "label": "Phone Number ID",
+    "placeholder": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
+    "description": "UUID of the phone number to update"
+   }
+  ],
+  "bodyParams": [
+   {
+    "name": "workflow_id",
+    "type": "text",
+    "required": false,
+    "label": "Workflow ID",
+    "placeholder": "UUID or null to unassign",
+    "description": "Agent/workflow to handle calls"
+   },
+   {
+    "name": "friendly_name",
+    "type": "text",
+    "required": false,
+    "label": "Friendly Name",
+    "placeholder": "Customer Support Line",
+    "description": "Human-readable name"
+   }
+  ],
+  "queryParams": []
+ },
+ {
+  "page": "tts/create-speech",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/generate",
+  "method": "POST",
+  "title": "Create Speech",
+  "authRequired": true,
+  "responseType": "audio",
+  "bodyParams": [
+   {
+    "name": "text",
+    "type": "textarea",
+    "required": true,
+    "label": "Text",
+    "placeholder": "Hello! Welcome to Dotclone. This is a text-to-speech demonstration.",
+    "description": "The text to convert to speech (max 5,000 chars)",
+    "example": "Hello! Welcome to Dotclone.",
+    "rows": 4
+   },
+   {
+    "name": "provider",
+    "type": "select",
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "openai",
+      "label": "OpenAI"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "TTS provider to use"
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "label": "Model",
+    "options": [
+     {
+      "value": "eleven_multilingual_v2",
+      "label": "Eleven Multilingual V2"
+     },
+     {
+      "value": "eleven_v3",
+      "label": "Eleven V3"
+     },
+     {
+      "value": "eleven_turbo_v2_5",
+      "label": "Eleven Turbo V2.5"
+     }
+    ],
+    "default": "eleven_multilingual_v2",
+    "description": "Model to use for generation"
+   },
+   {
+    "name": "voice_id",
+    "type": "text",
+    "required": true,
+    "label": "Voice ID",
+    "placeholder": "EXAVITQu4vr4xnSDxMaL",
+    "default": "EXAVITQu4vr4xnSDxMaL",
+    "description": "Voice identifier (e.g., Sarah)",
+    "example": "EXAVITQu4vr4xnSDxMaL"
+   },
+   {
+    "name": "speed",
+    "type": "slider",
+    "label": "Speed",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.1,
+    "default": 1,
+    "description": "Speech speed multiplier"
+   },
+   {
+    "name": "stability",
+    "type": "slider",
+    "label": "Stability",
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "default": 0.5,
+    "description": "Voice consistency (ElevenLabs only)"
+   },
+   {
+    "name": "similarity_boost",
+    "type": "slider",
+    "label": "Clarity",
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "default": 0.75,
+    "description": "Voice clarity boost (ElevenLabs only)"
+   }
+  ]
+ },
+ {
+  "page": "tts/enhance",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/enhance",
+  "method": "POST",
+  "title": "Enhance Text",
+  "authRequired": true,
+  "responseType": "json",
+  "bodyParams": [
+   {
+    "name": "text",
+    "type": "textarea",
+    "required": true,
+    "label": "Text to Enhance",
+    "example": "I can't believe you did that. It was amazing. But wait, there's more to the story.",
+    "description": "The text you want to add expression tags to"
+   },
+   {
+    "name": "provider",
+    "type": "select",
+    "required": false,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "TTS provider to format expressions for"
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": false,
+    "label": "Model",
+    "options": [
+     {
+      "value": "eleven_v3",
+      "label": "Eleven V3 (ElevenLabs)"
+     },
+     {
+      "value": "speech-2.8-turbo",
+      "label": "Speech 2.8 Turbo (MiniMax)"
+     },
+     {
+      "value": "speech-2.8-hd",
+      "label": "Speech 2.8 HD (MiniMax)"
+     }
+    ],
+    "default": "eleven_v3",
+    "description": "Model that supports expression tags"
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "tts/list-providers",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/providers",
+  "method": "GET",
+  "title": "List Providers",
+  "authRequired": true,
+  "responseType": "json",
+  "bodyParams": [],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "tts/list-voices",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/voices",
+  "method": "GET",
+  "title": "List Voices",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "provider",
+    "type": "select",
+    "required": true,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "openai",
+      "label": "OpenAI"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "TTS provider to fetch voices for"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "tts/model-settings",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/model-settings/{model_id}",
+  "method": "GET",
+  "title": "Model Settings",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "model_id",
+    "type": "select",
+    "required": true,
+    "label": "Model ID",
+    "options": [
+     {
+      "value": "eleven_v3",
+      "label": "eleven_v3 (ElevenLabs)"
+     },
+     {
+      "value": "eleven_multilingual_v2",
+      "label": "eleven_multilingual_v2 (ElevenLabs)"
+     },
+     {
+      "value": "eleven_turbo_v2_5",
+      "label": "eleven_turbo_v2_5 (ElevenLabs)"
+     },
+     {
+      "value": "tts-1",
+      "label": "tts-1 (OpenAI)"
+     },
+     {
+      "value": "tts-1-hd",
+      "label": "tts-1-hd (OpenAI)"
+     },
+     {
+      "value": "gpt-4o-mini-tts",
+      "label": "gpt-4o-mini-tts (OpenAI)"
+     },
+     {
+      "value": "speech-2.6-turbo",
+      "label": "speech-2.6-turbo (MiniMax)"
+     },
+     {
+      "value": "speech-2.6-hd",
+      "label": "speech-2.6-hd (MiniMax)"
+     },
+     {
+      "value": "speech-2.8-turbo",
+      "label": "speech-2.8-turbo (MiniMax)"
+     },
+     {
+      "value": "speech-2.8-hd",
+      "label": "speech-2.8-hd (MiniMax)"
+     }
+    ],
+    "default": "eleven_v3",
+    "description": "Model to get settings for"
+   }
+  ],
+  "bodyParams": [],
+  "queryParams": []
+ },
+ {
+  "page": "tts/multi-voice",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/multi-voice",
+  "method": "POST",
+  "title": "Multi-Voice",
+  "authRequired": true,
+  "responseType": "audio",
+  "bodyParams": [
+   {
+    "name": "segments",
+    "type": "json",
+    "required": true,
+    "label": "Segments",
+    "example": "[\n  {\n    \"text\": \"Hello, I'm Sarah!\",\n    \"provider\": \"elevenlabs\",\n    \"model\": \"eleven_multilingual_v2\",\n    \"voice_id\": \"EXAVITQu4vr4xnSDxMaL\"\n  },\n  {\n    \"text\": \"And I'm Liam!\",\n    \"provider\": \"elevenlabs\",\n    \"model\": \"eleven_multilingual_v2\",\n    \"voice_id\": \"TX3LPaxmHKxFdv7VOQHJ\"\n  }\n]",
+    "description": "Array of segment objects with text, voice_id, provider, and model"
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "tts/preview-voice",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/preview",
+  "method": "POST",
+  "title": "Preview Voice",
+  "authRequired": true,
+  "responseType": "audio",
+  "bodyParams": [
+   {
+    "name": "voice_id",
+    "type": "text",
+    "required": true,
+    "label": "Voice ID",
+    "example": "EXAVITQu4vr4xnSDxMaL",
+    "description": "Voice ID to preview"
+   },
+   {
+    "name": "provider",
+    "type": "select",
+    "required": false,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "openai",
+      "label": "OpenAI"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "TTS provider"
+   },
+   {
+    "name": "text",
+    "type": "textarea",
+    "required": false,
+    "label": "Preview Text (Optional)",
+    "example": "",
+    "description": "Custom text (max 100 chars). Leave empty for auto-generated preview."
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "tts/status",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/status/{tts_id}",
+  "method": "GET",
+  "title": "Check Status",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "tts_id",
+    "type": "number",
+    "required": true,
+    "label": "TTS ID",
+    "example": "12345",
+    "description": "The TTS conversion ID from Create Speech or Multi-Voice"
+   }
+  ],
+  "bodyParams": [],
+  "queryParams": []
+ },
+ {
+  "page": "tts/user-settings",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/tts/user-settings",
+  "method": "GET",
+  "title": "Get User Settings",
+  "authRequired": true,
+  "responseType": "json",
+  "methodToggle": {
+   "enabled": true,
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "postParams": [
+    {
+     "name": "default_provider",
+     "type": "select",
+     "required": false,
+     "label": "Default Provider",
+     "options": [
+      {
+       "value": "",
+       "label": "-- No change --"
+      },
+      {
+       "value": "elevenlabs",
+       "label": "ElevenLabs"
+      },
+      {
+       "value": "openai",
+       "label": "OpenAI"
+      },
+      {
+       "value": "minimax",
+       "label": "MiniMax"
+      }
+     ],
+     "default": "",
+     "description": "Preferred TTS provider"
+    },
+    {
+     "name": "speed",
+     "type": "slider",
+     "required": false,
+     "label": "Speed",
+     "min": 0.5,
+     "max": 2,
+     "step": 0.1,
+     "default": 1,
+     "description": "Playback speed"
+    },
+    {
+     "name": "stability",
+     "type": "slider",
+     "required": false,
+     "label": "Stability",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5,
+     "description": "Voice stability"
+    },
+    {
+     "name": "noise_type",
+     "type": "select",
+     "required": false,
+     "label": "Noise Type",
+     "options": [
+      {
+       "value": "",
+       "label": "-- No change --"
+      },
+      {
+       "value": "none",
+       "label": "None"
+      },
+      {
+       "value": "office",
+       "label": "Office"
+      },
+      {
+       "value": "coffee_shop",
+       "label": "Coffee Shop"
+      },
+      {
+       "value": "rain",
+       "label": "Rain"
+      },
+      {
+       "value": "nature",
+       "label": "Nature"
+      },
+      {
+       "value": "white_noise",
+       "label": "White Noise"
+      }
+     ],
+     "default": "",
+     "description": "Background noise type"
+    },
+    {
+     "name": "noise_volume",
+     "type": "slider",
+     "required": false,
+     "label": "Noise Volume",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "default": 0.3,
+     "description": "Background noise volume"
+    }
+   ]
+  },
+  "bodyParams": [],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "voice/clone-providers",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agent/voices/clone-providers",
+  "method": "GET",
+  "title": "Clone Providers",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "voice/clone-voice",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/voices/clone",
+  "method": "POST",
+  "title": "Clone Voice",
+  "authRequired": true,
+  "responseType": "json",
+  "contentType": "multipart/form-data",
+  "bodyParams": [
+   {
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "label": "Voice Name",
+    "example": "My Custom Voice",
+    "description": "Name for the cloned voice"
+   },
+   {
+    "name": "provider",
+    "type": "select",
+    "required": true,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "Provider to clone to"
+   },
+   {
+    "name": "audio_files",
+    "type": "file",
+    "required": true,
+    "label": "Audio File",
+    "accept": ".mp3,.wav,.m4a,.flac,.ogg",
+    "description": "Audio file for voice cloning"
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "required": false,
+    "label": "Description",
+    "example": "A warm, friendly voice",
+    "description": "Voice description"
+   },
+   {
+    "name": "language",
+    "type": "select",
+    "required": false,
+    "label": "Language",
+    "options": [
+     {
+      "value": "en",
+      "label": "English"
+     },
+     {
+      "value": "es",
+      "label": "Spanish"
+     },
+     {
+      "value": "fr",
+      "label": "French"
+     },
+     {
+      "value": "de",
+      "label": "German"
+     },
+     {
+      "value": "zh",
+      "label": "Chinese"
+     },
+     {
+      "value": "ja",
+      "label": "Japanese"
+     }
+    ],
+    "default": "en",
+    "description": "Language code"
+   },
+   {
+    "name": "gender",
+    "type": "select",
+    "required": false,
+    "label": "Gender",
+    "options": [
+     {
+      "value": "",
+      "label": "Not specified"
+     },
+     {
+      "value": "male",
+      "label": "Male"
+     },
+     {
+      "value": "female",
+      "label": "Female"
+     },
+     {
+      "value": "neutral",
+      "label": "Neutral"
+     }
+    ],
+    "default": "",
+    "description": "Voice gender"
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "voice/delete-voice",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/voices/{voice_id}",
+  "method": "DELETE",
+  "title": "Delete Voice",
+  "authRequired": true,
+  "responseType": "json",
+  "pathParams": [
+   {
+    "name": "voice_id",
+    "type": "text",
+    "required": true,
+    "label": "Voice ID",
+    "placeholder": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "UUID of the voice to delete"
+   }
+  ],
+  "queryParams": [],
+  "bodyParams": []
+ },
+ {
+  "page": "voice/list-voices",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/voices",
+  "method": "GET",
+  "title": "List Voices",
+  "authRequired": true,
+  "responseType": "json",
+  "queryParams": [
+   {
+    "name": "provider",
+    "type": "select",
+    "required": false,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "",
+      "label": "All Providers"
+     },
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "",
+    "description": "Filter by provider"
+   },
+   {
+    "name": "include_inactive",
+    "type": "select",
+    "required": false,
+    "label": "Include Inactive",
+    "options": [
+     {
+      "value": "",
+      "label": "No (default)"
+     },
+     {
+      "value": "true",
+      "label": "Yes"
+     }
+    ],
+    "default": "",
+    "description": "Include deactivated voices"
+   }
+  ],
+  "bodyParams": [],
+  "pathParams": []
+ },
+ {
+  "page": "voice/preview-voice",
+  "baseUrl": "https://api.dotclone.com",
+  "endpoint": "/v1/agent/voices/preview",
+  "method": "POST",
+  "title": "Preview Voice",
+  "authRequired": true,
+  "responseType": "json",
+  "bodyParams": [
+   {
+    "name": "voice_id",
+    "type": "text",
+    "required": true,
+    "label": "Voice ID",
+    "placeholder": "EXAVITQu4vr4xnSDxMaL",
+    "description": "The voice ID to preview"
+   },
+   {
+    "name": "provider",
+    "type": "select",
+    "required": false,
+    "label": "Provider",
+    "options": [
+     {
+      "value": "elevenlabs",
+      "label": "ElevenLabs"
+     },
+     {
+      "value": "openai",
+      "label": "OpenAI"
+     },
+     {
+      "value": "minimax",
+      "label": "MiniMax"
+     }
+    ],
+    "default": "elevenlabs",
+    "description": "TTS provider"
+   },
+   {
+    "name": "language",
+    "type": "select",
+    "required": false,
+    "label": "Language",
+    "options": [
+     {
+      "value": "en",
+      "label": "English"
+     },
+     {
+      "value": "es",
+      "label": "Spanish"
+     },
+     {
+      "value": "fr",
+      "label": "French"
+     },
+     {
+      "value": "de",
+      "label": "German"
+     },
+     {
+      "value": "it",
+      "label": "Italian"
+     },
+     {
+      "value": "pt",
+      "label": "Portuguese"
+     },
+     {
+      "value": "zh",
+      "label": "Chinese"
+     },
+     {
+      "value": "ja",
+      "label": "Japanese"
+     },
+     {
+      "value": "ko",
+      "label": "Korean"
+     },
+     {
+      "value": "ar",
+      "label": "Arabic"
+     },
+     {
+      "value": "hi",
+      "label": "Hindi"
+     },
+     {
+      "value": "ru",
+      "label": "Russian"
+     }
+    ],
+    "default": "en",
+    "description": "Language for preview text"
+   }
+  ],
+  "queryParams": [],
+  "pathParams": []
+ }
+]
